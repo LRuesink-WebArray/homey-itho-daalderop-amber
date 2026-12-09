@@ -21,6 +21,6 @@
     "vitest": "^2.1.0"
   },
   "dependencies": {
-    "@webarray/esphome-native-api": "^1.0.5"
+    "@webarray/esphome-native-api": "^1.0.6"
   }
 }

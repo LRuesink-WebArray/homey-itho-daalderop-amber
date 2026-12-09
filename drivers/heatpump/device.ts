@@ -177,6 +177,7 @@ class HeatPumpDevice extends Homey.Device {
   private entityMap: EntityMap = {};
   private faultStates: Map<string, boolean> = new Map();
   private previousDefrostState: boolean | null = null;
+  private stateLogCount = 0;
   private isInitialized = false;
   private lastVoltage: number | null = null;
   private lastCurrent: number | null = null;
@@ -347,6 +348,7 @@ class HeatPumpDevice extends Homey.Device {
       
       this.isInitialized = true;
       await this.setAvailable();
+      this.log(`Setup complete: ${Object.keys(this.entityMap).length} entities mapped, subscribed to state updates`);
       
     } catch (error) {
       this.error('Failed to connect:', error);
@@ -495,6 +497,10 @@ class HeatPumpDevice extends Homey.Device {
     );
 
     if (!objectId) return;
+    if (this.stateLogCount < 5) {
+      this.stateLogCount++;
+      this.log(`State update: ${objectId} = ${String(value)}`);
+    }
 
     // Handle fault states
     if (objectId in FaultCodes) {
