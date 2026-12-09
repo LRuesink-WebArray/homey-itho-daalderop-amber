@@ -16,5 +16,8 @@
   },
   "1.0.5": {
     "en": "Fixed connection to the heat pump with newer ESPHome firmware (entities and values were not updated)"
+  },
+  "1.0.6": {
+    "en": "Fix issue with esphome communication."
   }
 }
